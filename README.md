@@ -1,40 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
 
-## Getting Started
+# SBT QR Code Checker
 
-First, run the development server:
+Application Next.js (frontend + backend) pour vérifier et brûler des SBT (Soulbound Tokens) via QR codes dynamiques.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Fonctionnalités
+- Scan de QR code via la caméra (compatible iPhone/mobile)
+- Vérification cryptographique du SBT côté backend (clé secrète en variable d’environnement)
+- Statut SBT (valide/brûlé)
+- Bouton pour brûler le SBT si valide
+- UI responsive mobile-first
+
+## Sécurité
+- La clé secrète n’est jamais exposée côté frontend
+- Vérification et burn uniquement côté backend
+
+## Démarrage local
+1. Copier `.env.local.example` en `.env.local` et définir `SBT_SECRET_KEY`
+2. Installer les dépendances :
+	```bash
+	npm install
+	```
+3. Lancer le serveur :
+	```bash
+	npm run dev
+	```
+
+## Déploiement Vercel
+- Ajouter la variable d’environnement `SBT_SECRET_KEY` dans les paramètres Vercel
+- Déployer normalement (compatible Vercel)
+
+## QR code attendu
+Le QR code doit contenir un JSON :
+```json
+{
+  "id": "sbt_unique_id",
+  "hmac": "hmac_sha256_du_id_avec_cle_secrete"
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Librairies principales
+- Next.js (App Router, API routes)
+- Tailwind CSS
+- @yudiel/react-qr-scanner (scan QR compatible React 19)
 
-You can start editing the page by modifying `app/route.ts`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## API Routes
-
-This directory contains example API routes for the headless API app.
-
-For more details, see [route.js file convention](https://nextjs.org/docs/app/api-reference/file-conventions/route).
+## Remarques
+- La base SBT est en mémoire (à remplacer par une vraie base pour la prod)
+- La clé secrète doit être forte et confidentielle
