@@ -2,11 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 // Utilitaire pour charger la clé secrète depuis les variables d'environnement
 
-const SBT_SECRET_KEY: string = process.env.SBT_SECRET_KEY || '';
 
-if (!SBT_SECRET_KEY) {
-  throw new Error('SBT_SECRET_KEY is not set in environment variables');
-}
 
 // Simuler une base de données en mémoire pour le statut des SBT (à remplacer par une vraie DB en prod)
 const sbtStatus: Record<string, 'valid' | 'burned'> = {};
@@ -25,7 +21,11 @@ function verifySBT(qrData: string, secret: string): boolean {
   }
 }
 
-export async function POST(req: NextRequest) {
+  const SBT_SECRET_KEY: string | undefined = process.env.SBT_SECRET_KEY;
+  if (!SBT_SECRET_KEY) {
+    return NextResponse.json({ valid: false, error: 'SBT_SECRET_KEY is not set in environment variables' }, { status: 500 });
+  }
+
   const { qrData } = await req.json();
   if (!qrData) {
     return NextResponse.json({ valid: false, error: 'QR data missing' }, { status: 400 });
@@ -50,7 +50,11 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ valid: true, burned: false, id });
 }
 
-export async function PUT(req: NextRequest) {
+  const SBT_SECRET_KEY: string | undefined = process.env.SBT_SECRET_KEY;
+  if (!SBT_SECRET_KEY) {
+    return NextResponse.json({ success: false, error: 'SBT_SECRET_KEY is not set in environment variables' }, { status: 500 });
+  }
+
   const { qrData } = await req.json();
   if (!qrData) {
     return NextResponse.json({ success: false, error: 'QR data missing' }, { status: 400 });
